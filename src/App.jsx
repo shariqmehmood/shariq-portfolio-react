@@ -1,4 +1,4 @@
-import React from 'react';
+import { LanguageProvider } from './context/LanguageContext';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -10,7 +10,7 @@ import Footer from './components/Footer';
 
 function App() {
   return (
-    <>
+    <LanguageProvider>
       <Header />
       <Hero />
       <About />
@@ -19,7 +19,7 @@ function App() {
       <Projects />
       <Contact />
       <Footer />
-    </>
+    </LanguageProvider>
   );
 }
 

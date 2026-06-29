@@ -1,26 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
+import translations from '../translations';
 
 export default function Header() {
     const [isSticky, setIsSticky] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState('home');
     const [theme, setTheme] = useState('dark');
+    const { language, changeLanguage } = useLanguage();
+    const t = translations[language].nav;
 
-    // Sticky navbar scroll handler
     useEffect(() => {
         const handleScroll = () => {
-            if (window.scrollY > 50) {
-                setIsSticky(true);
-            } else {
-                setIsSticky(false);
-            }
+            setIsSticky(window.scrollY > 50);
         };
-
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Theme initialization and toggle
     useEffect(() => {
         const savedTheme = localStorage.getItem('theme') || 'dark';
         setTheme(savedTheme);
@@ -42,7 +39,6 @@ export default function Header() {
         }
     };
 
-    // Track active navigation links based on viewport scroll
     useEffect(() => {
         const sections = document.querySelectorAll('section');
         const observerOptions = {
@@ -64,12 +60,12 @@ export default function Header() {
     }, []);
 
     const navLinks = [
-        { id: 'home', label: 'Home' },
-        { id: 'about', label: 'About' },
-        { id: 'skills', label: 'Skills' },
-        { id: 'experience', label: 'Experience' },
-        { id: 'projects', label: 'Projects' },
-        { id: 'contact', label: 'Contact' }
+        { id: 'home', label: t.home },
+        { id: 'about', label: t.about },
+        { id: 'skills', label: t.skills },
+        { id: 'experience', label: t.experience },
+        { id: 'projects', label: t.projects },
+        { id: 'contact', label: t.contact },
     ];
 
     return (
@@ -78,12 +74,12 @@ export default function Header() {
                 <a href="#home" className="logo" onClick={() => setActiveSection('home')}>
                     SHARIQ<span>.DEV</span>
                 </a>
-                
+
                 <nav className={`nav-links ${isMenuOpen ? 'active' : ''}`} id="nav-links">
                     {navLinks.map((link) => (
-                        <a 
+                        <a
                             key={link.id}
-                            href={`#${link.id}`} 
+                            href={`#${link.id}`}
                             className={`nav-link ${activeSection === link.id ? 'active' : ''}`}
                             onClick={() => {
                                 setActiveSection(link.id);
@@ -96,21 +92,38 @@ export default function Header() {
                 </nav>
 
                 <div className="nav-actions">
-                    <button 
-                        className="theme-toggle" 
-                        onClick={toggleTheme} 
+                    <div className="lang-select">
+                        <button
+                            className={`lang-btn ${language === 'en' ? 'active' : ''}`}
+                            onClick={() => changeLanguage('en')}
+                            aria-label="Switch to English"
+                        >
+                            EN
+                        </button>
+                        <span className="lang-divider">|</span>
+                        <button
+                            className={`lang-btn ${language === 'nl' ? 'active' : ''}`}
+                            onClick={() => changeLanguage('nl')}
+                            aria-label="Switch to Dutch"
+                        >
+                            NL
+                        </button>
+                    </div>
+                    <button
+                        className="theme-toggle"
+                        onClick={toggleTheme}
                         aria-label="Toggle theme"
                     >
                         <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i>
                     </button>
-                    <button 
+                    <button
                         className={`hamburger-menu ${isMenuOpen ? 'active' : ''}`}
-                        onClick={() => setIsMenuOpen(!isMenuOpen)} 
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
                         aria-label="Toggle navigation"
                     >
-                        <span class="bar"></span>
-                        <span class="bar"></span>
-                        <span class="bar"></span>
+                        <span className="bar"></span>
+                        <span className="bar"></span>
+                        <span className="bar"></span>
                     </button>
                 </div>
             </div>

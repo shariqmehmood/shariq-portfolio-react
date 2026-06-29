@@ -1,10 +1,14 @@
-import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
+import translations from '../translations';
 
 export default function Footer() {
+    const { language } = useLanguage();
+    const t = translations[language].footer;
+
     return (
         <footer className="footer">
             <div className="container">
-                <p>&copy; {new Date().getFullYear()} Shariq Mehmood. All Rights Reserved. Built with <span style={{ color: '#0df' }}>♥</span> and Glassmorphism.</p>
+                <p>&copy; {new Date().getFullYear()} Shariq Mehmood. {t.text} <span style={{ color: '#0df' }}>♥</span> {t.suffix}</p>
             </div>
         </footer>
     );

@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
+import translations from '../translations';
 
 const projectsData = [
     // ─── MOBILE APPS ───────────────────────────────────────────────
@@ -91,7 +93,6 @@ const projectsData = [
             { type: "Web App", url: "https://test.hourly4u.com/", icon: "fas fa-globe" }
         ]
     },
-
 
     // ─── WEB APPS ──────────────────────────────────────────────────
     {
@@ -228,15 +229,11 @@ const projectsData = [
     },
 ];
 
-const CATEGORIES = [
-    { key: 'all', label: 'All Projects', icon: 'fas fa-th' },
-    { key: 'web', label: 'Web Apps', icon: 'fas fa-globe' },
-    { key: 'mobile', label: 'Mobile Apps', icon: 'fas fa-mobile-alt' },
-];
-
 export default function Projects() {
     const [filter, setFilter] = useState('all');
     const [expanded, setExpanded] = useState({});
+    const { language } = useLanguage();
+    const t = translations[language].projects;
 
     const filteredProjects = filter === 'all'
         ? projectsData
@@ -250,16 +247,15 @@ export default function Projects() {
         <section className="projects-section" id="projects">
             <div className="container">
                 <div className="section-title-wrapper">
-                    <h2 className="section-title">My Projects</h2>
+                    <h2 className="section-title">{t.title}</h2>
                     <div className="title-underline"></div>
                     <p className="projects-subtitle">
-                        {projectsData.length}+ real-world applications — web platforms, mobile apps &amp; SaaS products shipped to production.
+                        {projectsData.length}+ {t.subtitle}
                     </p>
                 </div>
 
-                {/* Category Filters */}
                 <div className="project-filters">
-                    {CATEGORIES.map(cat => (
+                    {t.filters.map(cat => (
                         <button
                             key={cat.key}
                             className={`filter-btn ${filter === cat.key ? 'active' : ''}`}
@@ -275,11 +271,9 @@ export default function Projects() {
                     ))}
                 </div>
 
-                {/* Projects Grid */}
                 <div className="projects-grid">
                     {filteredProjects.map((project, index) => (
                         <div className="project-card" key={`${project.title}-${index}`}>
-                            {/* Top badge row */}
                             <div className="proj-card-header">
                                 <span className="proj-badge">{project.badge}</span>
                                 <div className="proj-card-icons">
@@ -305,10 +299,9 @@ export default function Projects() {
                                 <h3>{project.title}</h3>
                                 <p className="proj-desc">{project.desc}</p>
 
-                                {/* Key Features */}
                                 {project.features && (
                                     <div className={`proj-features ${expanded[index] ? 'expanded' : ''}`}>
-                                        <p className="features-label"><i className="fas fa-star"></i> Key Features</p>
+                                        <p className="features-label"><i className="fas fa-star"></i> {t.keyFeatures}</p>
                                         <ul>
                                             {project.features.map((f, i) => (
                                                 <li key={i}><i className="fas fa-check-circle"></i> {f}</li>
@@ -320,19 +313,17 @@ export default function Projects() {
                                 {project.features && project.features.length > 2 && (
                                     <button className="expand-btn" onClick={() => toggleExpand(index)}>
                                         {expanded[index] ? (
-                                            <><i className="fas fa-chevron-up"></i> Show less</>
+                                            <><i className="fas fa-chevron-up"></i> {t.showLess}</>
                                         ) : (
-                                            <><i className="fas fa-chevron-down"></i> Show features</>
+                                            <><i className="fas fa-chevron-down"></i> {t.showFeatures}</>
                                         )}
                                     </button>
                                 )}
 
-                                {/* Tech Stack */}
                                 <div className="project-tech">
-                                    {project.tech.map((t, i) => <span key={i}>{t}</span>)}
+                                    {project.tech.map((tech, i) => <span key={i}>{tech}</span>)}
                                 </div>
 
-                                {/* Links */}
                                 <div className="project-links">
                                     {project.links.map((link, i) =>
                                         link.disabled ? (

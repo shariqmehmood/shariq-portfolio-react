@@ -266,6 +266,50 @@ section {
     gap: 16px;
 }
 
+.lang-select {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.02);
+    transition: var(--transition-fast);
+}
+
+.lang-select:hover {
+    border-color: var(--accent-cyan);
+    background: rgba(0, 238, 255, 0.05);
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: var(--transition-fast);
+    font-family: var(--font-family);
+    letter-spacing: 0.05em;
+}
+
+.lang-btn.active {
+    color: var(--accent-cyan);
+}
+
+.lang-btn:hover {
+    color: var(--accent-cyan);
+}
+
+.lang-divider {
+    color: var(--glass-border);
+    font-size: 0.75rem;
+    user-select: none;
+}
+
 .theme-toggle {
     background: none;
     border: none;
@@ -1165,6 +1209,59 @@ section {
 
 .btn-submit {
     width: 100%;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.form-actions .btn-submit {
+    flex: 1;
+}
+
+.btn-whatsapp {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition-fast);
+}
+
+.btn-whatsapp:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+}
+
+.btn-email {
+    background: var(--gradient-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition-fast);
+}
+
+.btn-email:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
 }
 
 /* Footer */
